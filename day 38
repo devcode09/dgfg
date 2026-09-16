@@ -1,0 +1,94 @@
+#include <stdio.h>
+
+#define MAX_ROWS 10
+#define MAX_COLS 10
+
+void addMatrices(int mat1[MAX_ROWS][MAX_COLS], int mat2[MAX_ROWS][MAX_COLS], int res[MAX_ROWS][MAX_COLS], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            res[i][j] = mat1[i][j] + mat2[i][j];
+        }
+    }
+}
+
+void printMatrix(int mat[MAX_ROWS][MAX_COLS], int rows, int cols) {
+    for (int i = 0; i < rows; i++) {
+        for (int j = 0; j < cols; j++) {
+            printf("%d ", mat[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+int main() {
+    int rows = 2, cols = 3;
+    
+    int matrix1[MAX_ROWS][MAX_COLS] = {
+        {1, 2, 3},
+        {4, 5, 6}
+    };
+    
+    int matrix2[MAX_ROWS][MAX_COLS] = {
+        {7, 8, 9},
+        {1, 2, 3}
+    };
+    
+    int result[MAX_ROWS][MAX_COLS];
+
+    addMatrices(matrix1, matrix2, result, rows, cols);
+
+    printf("Resultant Matrix:\n");
+    printMatrix(result, rows, cols);
+
+    return 0;
+}
+
+
+
+#include <stdio.h>
+#include <stdbool.h>
+
+#define MAX_SIZE 10
+
+bool isSymmetric(int mat[MAX_SIZE][MAX_SIZE], int n) {
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < i; j++) { // Only need to check one half across the diagonal
+            if (mat[i][j] != mat[j][i]) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+int main() {
+    int n = 3;
+    
+    // Symmetric Matrix Case
+    int matrixA[MAX_SIZE][MAX_SIZE] = {
+        {1, 2, 3},
+        {2, 4, 5},
+        {3, 5, 6}
+    };
+
+    // Non-symmetric Matrix Case
+    int matrixB[MAX_SIZE][MAX_SIZE] = {
+        {1, 2, 3},
+        {4, 5, 6},
+        {7, 8, 9}
+    };
+
+    if (isSymmetric(matrixA, n)) {
+        printf("Matrix A is symmetric.\n");
+    } else {
+        printf("Matrix A is not symmetric.\n");
+    }
+
+    if (isSymmetric(matrixB, n)) {
+        printf("Matrix B is symmetric.\n");
+    } else {
+        printf("Matrix B is not symmetric.\n");
+    }
+
+    return 0;
+}
